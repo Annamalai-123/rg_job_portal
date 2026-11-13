@@ -1,12 +1,8 @@
-import React from 'react'
+import React from 'react';
+import Login from './pages/Login';
 
 const App = () => {
-  return (
-    <>
-    <h1>Annamalai</h1>
-    <div>  <p>sfdfedfdf</p></div>
-  
- </> )
-}
+  return <Login />;
+};
 
-export default App
+export default App;
