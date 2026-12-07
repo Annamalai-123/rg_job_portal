@@ -2,7 +2,14 @@ const express = require("express");
 const router = express.Router();
 const { authenticateToken } = require("../middleware/authMiddleware");
 const { requireRole } = require("../middleware/roleMiddleware");
-const { createDesigner } = require("../controllers/designerController");
+const {
+  createDesigner,
+  getDesigners,
+} = require("../controllers/designerController");
+
+// GET /api/designers
+// Protected: JWT must be valid AND the caller must be an ADMIN.
+router.get("/", authenticateToken, requireRole("ADMIN"), getDesigners);
 
 // POST /api/designers
 // Protected: JWT must be valid AND the caller must be an ADMIN.

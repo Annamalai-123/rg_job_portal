@@ -102,4 +102,40 @@ const createDesigner = async (req, res) => {
   }
 };
 
-module.exports = { createDesigner };
+// ---------------------------------------------------------------------------
+// getDesigners
+// GET /api/designers
+//
+// Called only by an authenticated ADMIN (enforced in the route via
+// authenticateToken + requireRole("ADMIN")).
+//
+// Returns all users with role="DESIGNER", newest first, without passwordHash.
+// ---------------------------------------------------------------------------
+const getDesigners = async (req, res) => {
+  try {
+    const designers = await User.find({ role: "DESIGNER" })
+      .select("_id name email role status createdAt")
+      .sort({ createdAt: -1 });
+
+    return res.status(200).json({
+      success: true,
+      count: designers.length,
+      data: designers.map((designer) => ({
+        id: designer._id,
+        name: designer.name,
+        email: designer.email,
+        role: designer.role,
+        status: designer.status,
+        createdAt: designer.createdAt,
+      })),
+    });
+  } catch (error) {
+    console.error("getDesigners error:", error.message);
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error.",
+    });
+  }
+};
+
+module.exports = { createDesigner, getDesigners };
