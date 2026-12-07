@@ -1,27 +1,41 @@
 import React, { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import './Login.css';
 
-const Login = ({ onSubmit, isLoading = false, errorMessage = '' }) => {
+const Login = () => {
+  const { login } = useAuth();
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
-  const [localError, setLocalError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setLocalError('');
+    setErrorMessage('');
 
     if (!email.trim() || !password) {
-      setLocalError('Please enter both email and password.');
+      setErrorMessage('Please enter both email and password.');
       return;
     }
 
-    if (onSubmit) {
-      onSubmit({ email: email.trim(), password });
+    setIsLoading(true);
+    try {
+      await login({
+        email: email.trim(),
+        password,
+      });
+    } catch (error) {
+      const serverMessage =
+        error.response?.data?.message ||
+        error.message ||
+        'Unable to sign in. Please try again.';
+      setErrorMessage(serverMessage);
+    } finally {
+      setIsLoading(false);
     }
   };
-
-  const activeError = errorMessage || localError;
 
   return (
     <div className="login-page">
@@ -34,9 +48,9 @@ const Login = ({ onSubmit, isLoading = false, errorMessage = '' }) => {
           </p>
         </div>
 
-        {activeError && (
+        {errorMessage && (
           <div className="alert-error" role="alert">
-            <span>{activeError}</span>
+            <span>{errorMessage}</span>
           </div>
         )}
 
@@ -104,4 +118,3 @@ const Login = ({ onSubmit, isLoading = false, errorMessage = '' }) => {
 };
 
 export default Login;
-
