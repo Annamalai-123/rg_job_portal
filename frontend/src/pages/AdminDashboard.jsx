@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import DesignerManagement from '../components/DesignerManagement';
 import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
@@ -35,24 +36,15 @@ const AdminDashboard = () => {
         <section className="dashboard-card">
           <h1 className="dashboard-heading">Admin Dashboard</h1>
           <p className="dashboard-description">
-            Welcome, {user?.name}. You are signed in with administrator
-            privileges. Designer management and job creation modules will be
-            added here in the next phase.
+            Welcome, {user?.name}. Manage your design team below. Job creation
+            and assignment modules will be added next.
           </p>
-
-          <div className="dashboard-meta">
-            <span>
-              <strong>Role:</strong> {user?.role}
-            </span>
-            <span>
-              <strong>Email:</strong> {user?.email}
-            </span>
-          </div>
         </section>
+
+        <DesignerManagement />
       </main>
     </div>
   );
 };
 
 export default AdminDashboard;
-
