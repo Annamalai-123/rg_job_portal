@@ -15,3 +15,11 @@ export const loginUser = async ({ email, password }) => {
   return response.data;
 };
 
+/**
+ * Returns the dashboard route corresponding to a user role.
+ */
+export const getDashboardRoute = (role) => {
+  if (role === 'ADMIN') return '/admin/dashboard';
+  if (role === 'DESIGNER') return '/designer/dashboard';
+  return '/login';
+};

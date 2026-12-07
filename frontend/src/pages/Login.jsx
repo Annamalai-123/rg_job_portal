@@ -1,15 +1,22 @@
 import React, { useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { getDashboardRoute } from '../services/authService';
 import './Login.css';
 
 const Login = () => {
-  const { login } = useAuth();
+  const { isAuthenticated, user, login } = useAuth();
+  const navigate = useNavigate();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState('');
+
+  if (isAuthenticated) {
+    return <Navigate to={getDashboardRoute(user?.role)} replace />;
+  }
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -22,10 +29,11 @@ const Login = () => {
 
     setIsLoading(true);
     try {
-      await login({
+      const data = await login({
         email: email.trim(),
         password,
       });
+      navigate(getDashboardRoute(data.user?.role), { replace: true });
     } catch (error) {
       const serverMessage =
         error.response?.data?.message ||

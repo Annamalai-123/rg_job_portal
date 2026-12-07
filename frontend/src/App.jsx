@@ -1,36 +1,48 @@
 import React from 'react';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider, useAuth } from './context/AuthContext';
+import AdminDashboard from './pages/AdminDashboard';
+import DesignerDashboard from './pages/DesignerDashboard';
 import Login from './pages/Login';
+import { getDashboardRoute } from './services/authService';
 
-const AuthPreview = () => {
-  const { isAuthenticated, user, logout } = useAuth();
+const RootRedirect = () => {
+  const { isAuthenticated, user } = useAuth();
 
   if (!isAuthenticated) {
-    return <Login />;
+    return <Navigate to="/login" replace />;
   }
 
-  return (
-    <div className="login-page">
-      <div className="login-card">
-        <div className="login-header">
-          <span className="login-badge">{user.role}</span>
-          <h1 className="login-title">Signed in</h1>
-          <p className="login-subtitle">
-            {user.name} ({user.email})
-          </p>
-        </div>
-        <button type="button" className="login-submit-btn" onClick={logout}>
-          Logout
-        </button>
-      </div>
-    </div>
-  );
+  return <Navigate to={getDashboardRoute(user?.role)} replace />;
 };
 
 const App = () => {
   return (
     <AuthProvider>
-      <AuthPreview />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<RootRedirect />} />
+          <Route path="/login" element={<Login />} />
+          <Route
+            path="/admin/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={['ADMIN']}>
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/designer/dashboard"
+            element={
+              <ProtectedRoute allowedRoles={['DESIGNER']}>
+                <DesignerDashboard />
+              </ProtectedRoute>
+            }
+          />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
     </AuthProvider>
   );
 };
