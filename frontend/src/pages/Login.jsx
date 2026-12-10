@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { getDashboardRoute } from '../services/authService';
 import './Login.css';
@@ -116,6 +116,13 @@ const Login = () => {
             {isLoading ? 'Signing in...' : 'Sign In'}
           </button>
         </form>
+
+        <div className="login-link-row">
+          Invited Designer?{' '}
+          <Link to="/set-password" className="login-link">
+            Set your password
+          </Link>
+        </div>
 
         <div className="login-footer">
           <p>Protected internal workspace &bull; Authorized personnel only</p>

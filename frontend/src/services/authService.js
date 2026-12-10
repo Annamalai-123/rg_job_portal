@@ -16,6 +16,18 @@ export const loginUser = async ({ email, password }) => {
 };
 
 /**
+ * Activates an INVITED Designer account by setting their initial password.
+ * POST /api/auth/designer/set-password
+ */
+export const setDesignerPassword = async ({ email, password }) => {
+  const response = await api.post('/auth/designer/set-password', {
+    email,
+    password,
+  });
+  return response.data;
+};
+
+/**
  * Returns the dashboard route corresponding to a user role.
  */
 export const getDashboardRoute = (role) => {
