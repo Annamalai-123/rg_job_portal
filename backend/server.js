@@ -5,6 +5,7 @@ const cors = require("cors");
 const connectDB = require("./src/config/db");
 const authRoutes = require("./src/routes/authRoutes");
 const designerRoutes = require("./src/routes/designerRoutes");
+const jobRoutes = require("./src/routes/jobRoutes");
 const { authenticateToken } = require("./src/middleware/authMiddleware");
 const { requireRole } = require("./src/middleware/roleMiddleware");
 
@@ -18,6 +19,9 @@ app.use("/api/auth", authRoutes);
 
 // ── Designer management routes (ADMIN only) ───────────────────────────────────
 app.use("/api/designers", designerRoutes);
+
+// ── Job management routes (ADMIN & DESIGNER) ──────────────────────────────────
+app.use("/api/jobs", jobRoutes);
 
 // ── Health check ─────────────────────────────────────────────────────────────
 app.get("/", (req, res) => {
