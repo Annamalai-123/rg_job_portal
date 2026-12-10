@@ -1,12 +1,14 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DesignerManagement from '../components/DesignerManagement';
+import JobManagement from '../components/JobManagement';
 import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
 const AdminDashboard = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [designerRefreshKey, setDesignerRefreshKey] = useState(0);
 
   const handleLogout = () => {
     logout();
@@ -36,12 +38,15 @@ const AdminDashboard = () => {
         <section className="dashboard-card">
           <h1 className="dashboard-heading">Admin Dashboard</h1>
           <p className="dashboard-description">
-            Welcome, {user?.name}. Manage your design team below. Job creation
-            and assignment modules will be added next.
+            Welcome, {user?.name}. Create and assign design jobs or manage your
+            designer team below.
           </p>
         </section>
 
-        <DesignerManagement />
+        <JobManagement designerRefreshKey={designerRefreshKey} />
+        <DesignerManagement
+          onDesignerCreated={() => setDesignerRefreshKey((prev) => prev + 1)}
+        />
       </main>
     </div>
   );

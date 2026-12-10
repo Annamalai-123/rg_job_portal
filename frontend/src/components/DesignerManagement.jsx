@@ -10,7 +10,7 @@ const formatDate = (isoString) => {
   });
 };
 
-const DesignerManagement = () => {
+const DesignerManagement = ({ onDesignerCreated }) => {
   const [designers, setDesigners] = useState([]);
   const [isFetching, setIsFetching] = useState(true);
   const [fetchError, setFetchError] = useState('');
@@ -59,6 +59,9 @@ const DesignerManagement = () => {
 
       if (result.data) {
         setDesigners((prev) => [result.data, ...prev]);
+        if (onDesignerCreated) {
+          onDesignerCreated(result.data);
+        }
       }
 
       setSuccessMessage(
