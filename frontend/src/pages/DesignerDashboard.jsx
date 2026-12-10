@@ -1,5 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
+import AssignedJobs from '../components/AssignedJobs';
 import { useAuth } from '../context/AuthContext';
 import './Dashboard.css';
 
@@ -35,20 +36,12 @@ const DesignerDashboard = () => {
         <section className="dashboard-card">
           <h1 className="dashboard-heading">Designer Dashboard</h1>
           <p className="dashboard-description">
-            Welcome, {user?.name}. You are signed in to your designer
-            workspace. Assigned jobs and task updates will appear here in the
-            next phase.
+            Welcome, {user?.name}. Review your assigned design jobs and update
+            their status as you progress.
           </p>
-
-          <div className="dashboard-meta">
-            <span>
-              <strong>Role:</strong> {user?.role}
-            </span>
-            <span>
-              <strong>Email:</strong> {user?.email}
-            </span>
-          </div>
         </section>
+
+        <AssignedJobs />
       </main>
     </div>
   );
